@@ -1,0 +1,249 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body.dark-theme {
+  background-color: #121212;
+  color: #f5f5f5;
+}
+
+.app-container {
+  display: flex;
+  height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 260px;
+  background-color: #1e1e1e;
+  border-right: 1px solid #333;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+}
+
+.user-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+#display-username {
+  font-weight: 600;
+}
+
+#logout-btn {
+  background: #333;
+  color: #f5f5f5;
+  border: none;
+  padding: 6px 10px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+#logout-btn:hover {
+  background: #444;
+}
+
+.room-section h2 {
+  margin-bottom: 8px;
+}
+
+#room-list {
+  list-style: none;
+  margin-bottom: 12px;
+  max-height: 40vh;
+  overflow-y: auto;
+}
+
+#room-list li {
+  padding: 6px 8px;
+  margin-bottom: 4px;
+  background: #2a2a2a;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#room-list li.active {
+  background: #3f51b5;
+}
+
+#room-list li:hover {
+  background: #333;
+}
+
+#create-room-form {
+  display: flex;
+  gap: 6px;
+}
+
+#create-room-form input {
+  flex: 1;
+  padding: 6px 8px;
+  background: #262626;
+  border: 1px solid #444;
+  color: #f5f5f5;
+  border-radius: 4px;
+}
+
+#create-room-form button {
+  background: #3f51b5;
+  color: #fff;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#create-room-form button:hover {
+  background: #5c6bc0;
+}
+
+/* Chat section */
+.chat-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #181818;
+}
+
+.chat-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid #333;
+}
+
+.messages {
+  flex: 1;
+  padding: 12px 16px;
+  overflow-y: auto;
+}
+
+.message {
+  margin-bottom: 10px;
+}
+
+.message .meta {
+  font-size: 0.8rem;
+  color: #aaa;
+}
+
+.message .text {
+  margin-top: 2px;
+}
+
+.message.system .text {
+  color: #ffb74d;
+}
+
+.message.self .meta {
+  color: #80cbc4;
+}
+
+/* Message form */
+.message-form {
+  display: flex;
+  padding: 10px 16px;
+  border-top: 1px solid #333;
+  background: #1f1f1f;
+}
+
+#message-input {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid #444;
+  border-radius: 4px;
+  background: #262626;
+  color: #f5f5f5;
+}
+
+.message-form button {
+  margin-left: 8px;
+  padding: 8px 14px;
+  background: #3f51b5;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.message-form button:hover {
+  background: #5c6bc0;
+}
+
+/* Login page */
+.login-container {
+  max-width: 400px;
+  margin: 80px auto;
+  background: #1e1e1e;
+  padding: 24px;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+}
+
+.login-container h1 {
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+#login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#login-form label {
+  font-size: 0.9rem;
+}
+
+#login-form input {
+  padding: 8px 10px;
+  border-radius: 4px;
+  border: 1px solid #444;
+  background: #262626;
+  color: #f5f5f5;
+}
+
+#login-form button {
+  padding: 8px 10px;
+  background: #3f51b5;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#login-form button:hover {
+  background: #5c6bc0;
+}
+
+.error {
+  color: #ef5350;
+  font-size: 0.85rem;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+  .app-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 8px;
+  }
+
+  .room-section {
+    flex: 1;
+  }
+
+  #room-list {
+    max-height: 20vh;
+  }
+}

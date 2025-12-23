@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Chat App - Login</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="dark-theme">
+  <div class="login-container">
+    <h1>Welcome to Chat App</h1>
+    <form id="login-form">
+      <label for="username">Choose a username</label>
+      <input type="text" id="username" maxlength="20" autocomplete="off" required />
+      <button type="submit">Enter Chat</button>
+      <p id="login-error" class="error"></p>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('login-form');
+    const errorEl = document.getElementById('login-error');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const username = document.getElementById('username').value.trim();
+
+      if (!username) {
+        errorEl.textContent = 'Username cannot be empty.';
+        return;
+      }
+
+      // Save username in sessionStorage and go to main chat
+      sessionStorage.setItem('chat_username', username);
+      window.location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>
